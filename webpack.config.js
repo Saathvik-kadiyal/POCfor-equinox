@@ -1,20 +1,21 @@
 const path = require('path');
-const htmlWebpackPlugin = require('html-webpack-plugin')
+const HtmlWebpackPlugin = require('html-webpack-plugin');
 
 module.exports = {
   entry: './src/index.js',
-  mode: "development",
+  mode: "production", 
   output: {
-    filename: "bundle.js",
-    path: path.resolve(__dirname, "public"),
+    filename: "bundle.[contenthash].js", 
+    path: path.resolve(__dirname, "dist"), 
     clean: true,
+    publicPath: "/", 
   },
   resolve: {
-    extensions: [".js", ".jsx"]
+    extensions: [".js", ".jsx"],
   },
   devServer: {
     static: {
-      directory: path.join(__dirname, 'dist'),
+      directory: path.join(__dirname, "dist"),
     },
     compress: true,
     port: 3000,
@@ -22,15 +23,15 @@ module.exports = {
   },
   module: {
     rules: [
-       {
-        test: /\.module\.css$/, 
+      {
+        test: /\.module\.css$/,
         use: [
-          'style-loader',
+          "style-loader",
           {
-            loader: 'css-loader',
+            loader: "css-loader",
             options: {
               modules: {
-                localIdentName: '[name]__[local]___[hash:base64:5]',
+                localIdentName: "[name]__[local]___[hash:base64:5]",
               },
               importLoaders: 1,
             },
@@ -38,24 +39,25 @@ module.exports = {
         ],
       },
       {
-        test: /\.(js|jsx)?$/,
+        test: /\.(js|jsx)$/,
         exclude: /node_modules/,
         use: "babel-loader",
       },
       {
-  test: /\.css$/,
-  exclude: /\.module\.css$/,
-  use: ['style-loader', 'css-loader']
-},
+        test: /\.css$/,
+        exclude: /\.module\.css$/,
+        use: ["style-loader", "css-loader"],
+      },
       {
-        test: /\.(png|jpeg|jpg|svg|gif|mp4|mov)$/i,
+        test: /\.(png|jpe?g|gif|svg|mp4|mov)$/i,
         type: "asset/resource",
       },
     ],
   },
-  plugins: [new htmlWebpackPlugin({
-    template: path.resolve(__dirname, "public/index.html"),
-    inject: "body"
-  }),
+  plugins: [
+    new HtmlWebpackPlugin({
+      template: path.resolve(__dirname, "public/index.html"),
+      inject: "body",
+    }),
   ],
-}
+};
