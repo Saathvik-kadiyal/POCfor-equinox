@@ -1,0 +1,44 @@
+.inputDiv {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 8px 0;
+}
+
+.inputDiv label {
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: #333;
+}
+
+.input {
+  width: 100%;
+  border: 1px solid #ccc;
+  font-size: 1rem;
+  padding: 10px 12px;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+  outline: none;
+  background-color: #fff;
+  color: #111;
+  box-sizing: border-box;
+}
+
+.input:focus {
+  border-color: #007bff;
+  box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.15);
+}
+
+.input.error {
+  border-color: #e63946;
+  background-color: #fff0f0;
+}
+
+.input.error:focus {
+  box-shadow: 0 0 0 3px rgba(230, 57, 70, 0.2);
+}
+
+.errorMessage {
+  color: #e63946;
+  font-size: 0.85rem;
+  margin: 2px 0 0 2px;
+}

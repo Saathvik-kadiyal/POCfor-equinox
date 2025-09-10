@@ -1,0 +1,11 @@
+
+example::-webkit-scrollbar {
+display: none;
+}
+
+
+example {
+overflow: auto; 
+scrollbar-width: none; 
+-ms-overflow-style: none; 
+}

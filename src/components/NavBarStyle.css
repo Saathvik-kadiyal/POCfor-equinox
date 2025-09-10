@@ -1,0 +1,21 @@
+nav{
+    box-sizing: border-box;
+    background-color: rgb(69, 69, 69);
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    width: 80vw;
+    justify-self: center;
+    align-items: center;
+}
+.link{
+    text-decoration: none;
+    color: white;
+    padding-inline: 20px;
+    padding-block: 10px;
+}
+.active{
+    background-color: rgb(255, 102, 0);
+    box-shadow: rgba(68, 66, 66, 0.382);
+    height: 40px;
+}
